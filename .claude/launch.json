@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "/Users/apple/Library/pnpm/bin/node",
+      "runtimeArgs": ["/Users/apple/Desktop/MediaBunny/node_modules/.pnpm/vite@8.4.5_@types+node@26.6.12_jiti@2.7.0/node_modules/vite/bin/vite.js", "--port", "5173"],
+      "port": 5173,
+      "url": "http://localhost:5173"
+    },
+    {
+      "name": "preview",
+      "runtimeExecutable": "/Users/apple/Library/pnpm/bin/node",
+      "runtimeArgs": ["/Users/apple/Desktop/MediaBunny/node_modules/.pnpm/vite@8.4.5_@types+node@26.6.12_jiti@2.7.0/node_modules/vite/bin/vite.js", "preview", "--port", "5173"],
+      "port": 5173,
+      "url": "http://localhost:5173"
+    }
+  ]
+}

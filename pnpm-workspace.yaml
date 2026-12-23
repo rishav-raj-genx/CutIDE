@@ -1,0 +1,8 @@
+packages:
+  - '.'
+allowBuilds:
+  onnxruntime-node: set this to true or false
+  protobufjs: set this to true or false
+minimumReleaseAgeExclude:
+  - '@vitejs/plugin-react@6.4.0'
+  - lucide-react@1.96.0
