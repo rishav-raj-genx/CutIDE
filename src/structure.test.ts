@@ -354,7 +354,11 @@ describe('sequence reductions', () => {
     const dup = result.project.sequences.find((s) => s.id === 'seq2');
     expect(dup).toBeDefined();
     if (dup) {
-      expect(dup.clips[0].id).toBe('c1');
+      const firstClip = dup.clips[0];
+      expect(firstClip).toBeDefined();
+      if (firstClip) {
+        expect(firstClip.id).toBe('c1');
+      }
     }
     expect(result.delta.added.some((a) => a.kind === 'sequence' && a.id === 'seq2')).toBe(true);
   });
@@ -378,7 +382,11 @@ describe('sequence reductions', () => {
       arguments: { sequenceId: 'seq1', name: 'Renamed' },
     };
     const result = okOf(reduceStructure(project, action));
-    expect(result.project.sequences[0].name).toBe('Renamed');
+    const seq0 = result.project.sequences[0];
+    expect(seq0).toBeDefined();
+    if (seq0) {
+      expect(seq0.name).toBe('Renamed');
+    }
     expect(result.delta.modified.some((m) => m.kind === 'sequence' && m.id === 'seq1')).toBe(true);
   });
 });
@@ -417,7 +425,8 @@ describe('track reductions', () => {
       arguments: { sequenceId: 'seq1', trackId: 't1' },
     };
     const result = okOf(reduceStructure(project, action));
-    expect(result.project.sequences[0].tracks.length).toBe(0);
+    const tracks = result.project.sequences[0].tracks;
+    expect(tracks.length).toBe(0);
     expect(result.delta.removed.some((r) => r.kind === 'track' && r.id === 't1')).toBe(true);
   });
 
@@ -467,7 +476,11 @@ describe('track reductions', () => {
       arguments: { sequenceId: 'seq1', trackId: 't1', locked: true },
     };
     const result = okOf(reduceStructure(project, action));
-    expect(result.project.sequences[0].tracks[0].locked).toBe(true);
+    const lockedTrack = result.project.sequences[0].tracks[0];
+    expect(lockedTrack).toBeDefined();
+    if (lockedTrack) {
+      expect(lockedTrack.locked).toBe(true);
+    }
   });
 
   it('sets visibility and role', () => {
