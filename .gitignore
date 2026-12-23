@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# macOS
+.DS_Store
